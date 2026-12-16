@@ -5,7 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Odin Project Calculator</title>
     <script src="script.js" defer></script>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
-  <body></body>
+  <body>
+    <div class="calculator">
+      <h1>The Odin Project Calculator</h1>
+      <div class="calculator-screen">
+        <input type="text" class="calculator-screen" value="" disabled />
+      </div>
+      <div class="calculator-keys">
+        <div class="calculator-rows">
+          <div class="calculator-row1">
+            <button type="button" class="delete" value="delete">DEL</button>
+            <button type="button" class="all-clear" value="all-clear">
+              AC
+            </button>
+            <button type="button" class="decimal" value=".">.</button>
+            <button type="button" class="operator" value="/">&divide;</button>
+          </div>
+          <!-- may need to make divs for each calculator row -->
+
+          <div class="calculator-row2">
+            <button type="button" value="7">7</button>
+            <button type="button" value="8">8</button>
+            <button type="button" value="9">9</button>
+            <button type="button" class="operator" value="*">&times;</button>
+          </div>
+          <!-- eg row -->
+          <div class="calculator-row3">
+            <button type="button" value="4">4</button>
+            <button type="button" value="5">5</button>
+            <button type="button" value="6">6</button>
+            <button type="button" class="operator" value="-">-</button>
+          </div>
+
+          <!-- eg row -->
+          <div class="calculator-row4">
+            <button type="button" value="1">1</button>
+            <button type="button" value="2">2</button>
+            <button type="button" value="3">3</button>
+            <button type="button" class="operator" value="+">+</button>
+          </div>
+          <div class="calculator-row5">
+            <button type="button" value="0">0</button>
+            <button type="button" class="equal-sign operator" value="=">
+              =
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>

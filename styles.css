@@ -26,6 +26,31 @@ body {
 .calculator-rows {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  height: 185px;
+}
+
+.calculator-row1 {
+  display: flex;
+}
+
+.calculator-row2 {
+  display: flex;
+}
+
+.calculator-row3 {
+  display: flex;
+}
+
+.calculator-row4 {
+  display: flex;
+}
+
+.calculator-row5 {
+  display: flex;
+}
+
+button {
+  padding: 10px;
+  flex: 1 1 0;
+  min-width: 0;
 }

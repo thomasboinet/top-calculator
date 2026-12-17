@@ -1,8 +1,6 @@
-let variable1;
-let operator;
-let result;
-let variable2;
-
+// let a;
+// let operator;
+// let b;
 function addition(a, b) {
   return a + b;
 }
@@ -22,34 +20,26 @@ function division(a, b) {
   return a / b;
 }
 
-const btn = document.querySelectorAll(".btn-variable");
+function operate(a, operator, b) {
+  if (operator === "+") return addition(a, b);
+  else if (operator === "-") return subtraction(a, b);
+  else if (operator === "*") return multiplication(a, b);
+  else if (operator === "/") return division(a, b);
+  else return NaN;
+}
+
+// equalBtn.addEventListener("click", function () {
+//   operate();
+//   screen.textContent = result;
+// });
+
+const calcBtns = document.querySelectorAll(".calc-buttons");
 const screen = document.querySelector(".calculator-screen");
 
-btn.forEach(function (button) {
+calcBtns.forEach(function (button) {
   button.addEventListener("click", function (event) {
-    const val = event.target.value;
+    const val = event.target.value; // may have to log this value into variable1 somehow
     console.log(val);
     screen.textContent += val;
   });
 });
-
-// Create the functions that update one of your number variables when the calculator’s digit buttons are clicked.
-// Your calculator’s display should also update to reflect the value of that number variable.
-
-function updateNumber() {}
-// person clicks button, get value of that button, assign it to variable1, add variable 1 to the display.
-
-function operate(operator, variable1, variable2) {
-  switch (operator) {
-    case "+":
-      return addition(variable1, variable2);
-    case "-":
-      return subtraction(variable1, variable2);
-    case "*":
-      return multiplication(variable1, variable2);
-    case "/":
-      return division(variable1, variable2);
-    case "=":
-      return result; // will need to change this for the = sign to display the resulting value of operation.
-  }
-}

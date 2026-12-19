@@ -1,6 +1,7 @@
 let a = "";
 let b = "";
 let operator = "";
+let calculated = false;
 
 function addition(a, b) {
   return a + b;
@@ -16,8 +17,12 @@ function multiplication(a, b) {
 
 function division(a, b) {
   if (b === 0) {
-    screen.textContent = alert("Division by zero is not allowed you donkey");
-    throw new Error("Division by zero is not allowed.");
+    alert("Division by zero is not allowed you donkey");
+    screen.textContent = "";
+    a = "";
+    operator = "";
+    b = "";
+    calculated = false;
   }
   return a / b;
 }
@@ -33,6 +38,7 @@ function operate(a, operator, b) {
 const calcBtns = document.querySelectorAll(".calc-buttons");
 const screen = document.querySelector(".calculator-screen");
 const clearBtn = document.querySelector(".clear-button");
+const equalBtn = document.querySelector(".equal-button");
 
 calcBtns.forEach((button) => {
   button.addEventListener("click", () => {
@@ -44,13 +50,16 @@ calcBtns.forEach((button) => {
         console.log(result);
         screen.textContent = result;
         a = Number(result);
-        operator = value;
         b = "";
       }
       operator = value;
       console.log(operator);
     } else if (!isOperator) {
       if (operator === "") {
+        if (calculated === true) {
+          a = "";
+          calculated = false;
+        }
         a += button.value;
         screen.textContent = a;
         console.log(Number(a));
@@ -69,4 +78,21 @@ clearBtn.addEventListener("click", () => {
   operator = "";
   screen.textContent = "";
   console.log("Cleared!");
+  calculated = false;
 });
+
+// next --> equal button, decimal rounding & delete button
+equalBtn.addEventListener("click", function equal() {
+  if (a !== "" && operator !== "" && b !== "") {
+    let result = operate(a, operator, b);
+    console.log(result);
+    screen.textContent = result;
+    calculated = true;
+    a = Number(result);
+    operator = "";
+    b = "";
+  }
+});
+
+//When a result is displayed, pressing a new digit should clear the result and
+// start a new calculation instead of appending the digit to the existing result

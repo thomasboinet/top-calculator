@@ -39,6 +39,7 @@ const calcBtns = document.querySelectorAll(".calc-buttons");
 const screen = document.querySelector(".calculator-screen");
 const clearBtn = document.querySelector(".clear-button");
 const equalBtn = document.querySelector(".equal-button");
+const deleteBtn = document.querySelector(".delete-button");
 
 calcBtns.forEach((button) => {
   button.addEventListener("click", () => {
@@ -81,7 +82,6 @@ clearBtn.addEventListener("click", () => {
   calculated = false;
 });
 
-// next --> equal button, decimal rounding & delete button
 equalBtn.addEventListener("click", function equal() {
   if (a !== "" && operator !== "" && b !== "") {
     let result = operate(a, operator, b);
@@ -94,5 +94,14 @@ equalBtn.addEventListener("click", function equal() {
   }
 });
 
-//When a result is displayed, pressing a new digit should clear the result and
-// start a new calculation instead of appending the digit to the existing result
+deleteBtn.addEventListener("click", () => {
+  if (operator === "") {
+    a = String(a).slice(0, -1);
+    screen.textContent = a;
+    console.log("delete");
+  } else {
+    b = String(b).slice(0, -1);
+    screen.textContent = b;
+    console.log("delete");
+  }
+});

@@ -46,6 +46,11 @@ calcBtns.forEach((button) => {
   button.addEventListener("click", () => {
     const value = button.value;
     const isOperator = ["+", "-", "*", "/"].includes(value);
+    if (screen.textContent.includes(".")) {
+      if (button.value === ".") {
+        return null;
+      }
+    }
     if (isOperator === true) {
       if (isOperator === true && a !== "" && operator !== "" && b !== "") {
         let result = operate(a, operator, b);
@@ -106,5 +111,3 @@ deleteBtn.addEventListener("click", () => {
     console.log("delete");
   }
 });
-
-// --> Decimal rounding

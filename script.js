@@ -2,6 +2,7 @@ let a = "";
 let b = "";
 let operator = "";
 let calculated = false;
+let num = Number;
 
 function addition(a, b) {
   return a + b;
@@ -49,8 +50,8 @@ calcBtns.forEach((button) => {
       if (isOperator === true && a !== "" && operator !== "" && b !== "") {
         let result = operate(a, operator, b);
         console.log(result);
-        screen.textContent = result;
-        a = Number(result);
+        screen.textContent = Math.round(num(result) * 1000) / 1000;
+        a = Math.round(num(result) * 1000) / 1000;
         b = "";
       }
       operator = value;
@@ -86,9 +87,9 @@ equalBtn.addEventListener("click", function equal() {
   if (a !== "" && operator !== "" && b !== "") {
     let result = operate(a, operator, b);
     console.log(result);
-    screen.textContent = result;
+    screen.textContent = Math.round(num(result) * 1000) / 1000;
     calculated = true;
-    a = Number(result);
+    a = Math.round(num(result) * 1000) / 1000;
     operator = "";
     b = "";
   }
@@ -105,3 +106,5 @@ deleteBtn.addEventListener("click", () => {
     console.log("delete");
   }
 });
+
+// --> Decimal rounding

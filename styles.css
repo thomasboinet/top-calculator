@@ -14,19 +14,25 @@ body {
 .calculator {
   display: flex;
   flex-direction: column;
+  height: fit-content;
   gap: 15px;
+  padding: 10px;
+  border: 5px solid lightslategray;
+  border-radius: 12px;
 }
 
 .calculator-screen {
   display: flex;
-  justify-content: center;
+  justify-content: right;
   align-items: center;
+  border: 1px solid lightslategray;
+  padding: 5px;
+  min-height: 30px;
 }
 
 .calculator-rows {
   display: flex;
   flex-direction: column;
-  height: 185px;
 }
 
 .calculator-row1 {
@@ -54,3 +60,5 @@ button {
   flex: 1 1 0;
   min-width: 0;
 }
+
+/* now just add final styling */

@@ -64,7 +64,7 @@ calcBtns.forEach((button) => {
       console.log(operator);
     } else if (!isOperator) {
       if (operator === "") {
-        if (calculated === true) {
+        if (calculated === true || a === 0) {
           a = "";
           calculated = false;
         }
@@ -113,4 +113,10 @@ deleteBtn.addEventListener("click", () => {
     console.log("delete");
     calculated = false;
   }
-});
+  if (a === "") {
+    a = 0;
+    screen.textContent = a;
+  }
+}); // fixed delete button when deleting everything to "0"
+// now need to do start, i.e. when first operation, screen should't also
+// show 0 in front of the number.

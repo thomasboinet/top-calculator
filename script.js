@@ -117,6 +117,4 @@ deleteBtn.addEventListener("click", () => {
     a = 0;
     screen.textContent = a;
   }
-}); // fixed delete button when deleting everything to "0"
-// now need to do start, i.e. when first operation, screen should't also
-// show 0 in front of the number.
+});

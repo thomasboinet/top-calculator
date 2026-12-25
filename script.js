@@ -1,6 +1,13 @@
-let a = "";
+const calcBtns = document.querySelectorAll(".calc-buttons");
+const screen = document.querySelector(".calculator-screen");
+const clearBtn = document.querySelector(".clear-button");
+const equalBtn = document.querySelector(".equal-button");
+const deleteBtn = document.querySelector(".delete-button");
+
+let a = 0;
 let b = "";
 let operator = "";
+screen.textContent = a;
 let calculated = false;
 let num = Number;
 
@@ -19,8 +26,8 @@ function multiplication(a, b) {
 function division(a, b) {
   if (b === 0) {
     alert("Division by zero is not allowed you donkey");
-    screen.textContent = "";
-    a = "";
+    a = 0;
+    screen.textContent = a;
     operator = "";
     b = "";
     calculated = false;
@@ -35,12 +42,6 @@ function operate(a, operator, b) {
   else if (operator === "/") return division(Number(a), Number(b));
   else return NaN;
 }
-
-const calcBtns = document.querySelectorAll(".calc-buttons");
-const screen = document.querySelector(".calculator-screen");
-const clearBtn = document.querySelector(".clear-button");
-const equalBtn = document.querySelector(".equal-button");
-const deleteBtn = document.querySelector(".delete-button");
 
 calcBtns.forEach((button) => {
   button.addEventListener("click", () => {
@@ -80,10 +81,10 @@ calcBtns.forEach((button) => {
 });
 
 clearBtn.addEventListener("click", () => {
-  a = "";
+  a = 0;
   b = "";
   operator = "";
-  screen.textContent = "";
+  screen.textContent = a;
   console.log("Cleared!");
   calculated = false;
 });
@@ -105,9 +106,11 @@ deleteBtn.addEventListener("click", () => {
     a = String(a).slice(0, -1);
     screen.textContent = a;
     console.log("delete");
+    calculated = false;
   } else {
     b = String(b).slice(0, -1);
     screen.textContent = b;
     console.log("delete");
+    calculated = false;
   }
 });
